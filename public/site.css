@@ -1,0 +1,146 @@
+@font-face{font-family:Small;src:url(/fonts/m5x7.ttf);font-display:swap}
+@font-face{font-family:Big;src:url(/fonts/m6x11plus.ttf);font-display:swap}
+/* Both fonts are drawn on a grid of 16 and 18 dots, so every size here is a whole multiple of those. */
+:root{
+  --k:3;                                   /* screen pixels to a dot in the big picture */
+  --ink:#2f1a3d; --cream:#fff3d6; --wood:#6b2f2c; --teal:#17777d; --gold:#ffc53d;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#17143a;color:var(--ink);font:32px/34px Small,"Trebuchet MS",sans-serif;-webkit-font-smoothing:none;overflow-x:clip}
+h1,h2,h3,p,figure,dl,dd,ul{margin:0;padding:0}
+h2{font:400 54px/54px Big,"Trebuchet MS",sans-serif;text-wrap:balance}
+h3{font:400 36px/40px Big,"Trebuchet MS",sans-serif;text-wrap:balance}
+p{max-width:34em;text-wrap:pretty}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:2px}
+:focus-visible{outline:4px solid var(--gold);outline-offset:4px}
+.px{image-rendering:pixelated}
+.skip{position:fixed;left:16px;top:-90px;z-index:9;background:var(--cream);padding:12px 18px}
+.skip:focus{top:16px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+
+/* The signs are the game's own: cream paper in a wooden frame with a light above and a shade below. */
+.sign{background:var(--cream);color:var(--ink);border:4px solid var(--wood);box-shadow:inset 0 -4px #f1cf9c,0 4px #0003;padding:4px 14px 8px;font:400 32px/32px Small,sans-serif;text-decoration:none;white-space:nowrap}
+.hud{position:fixed;inset:12px 12px auto;z-index:5;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.hud nav{display:flex;gap:8px;pointer-events:auto}
+.hud a:hover{background:#ffe79a}
+#time{display:inline-block;min-width:2.3em;font-variant-numeric:tabular-nums}
+
+section{position:relative;padding:88px 0 96px}
+section:not(.hero)::before{content:"";position:absolute;left:0;right:0;top:-1px;height:42px;background:var(--edge) 0 0/auto 42px repeat-x;image-rendering:pixelated}
+section h2+p,section p+p{margin-top:24px}
+.lead{margin-bottom:40px}
+
+.hero{padding:0;background:#1f7fd8}
+.hero h1{overflow:hidden;display:flex;justify-content:center;padding-top:28px}
+.hero h1 img{width:calc(960px*var(--k));max-width:none;flex:none}
+.grass{background:#2f8f4a;color:#fff;text-align:center;padding:0 20px 150px}
+.grass .say{margin-top:-6px}
+.grass p{margin:12px auto 0;text-shadow:0 2px #1c5f34}
+.say{font:400 54px/54px Big,sans-serif;text-wrap:balance}
+
+.doors{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px!important;max-width:none}
+.grass .doors,.stall .doors{justify-content:center}
+.door{display:inline-block;background:var(--teal);color:#fff;border:4px solid var(--ink);box-shadow:inset 0 4px #4fb8b4,inset 0 -4px #0f565c;padding:12px 26px 16px;font:400 36px/36px Big,sans-serif;text-decoration:none;text-shadow:none}
+.door:hover{background:#1f8f94}
+.door:active{transform:translateY(4px)}
+.door.first{background:#e8542c;box-shadow:inset 0 4px #ff9a48,inset 0 -4px #a8402c}
+.door.first:hover{background:#f2652f}
+.soon{background:none;border:0;box-shadow:none;padding:12px 0;font:400 36px/40px Big,sans-serif}
+
+.paper{background:var(--cream)}
+.sky{background:#8fd6f5}
+.noon{background:#ffc861}
+.dusk{background:#ee6f5c;color:#2a0f2c;padding-bottom:0}
+.evening{background:#3a2470;color:#fff}
+.night{background:#17143a;color:#fff;padding-bottom:140px}
+
+.two{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center}
+.turned{grid-template-columns:7fr 5fr}
+.pic{position:relative}
+.pic img,.pic video{width:100%;aspect-ratio:16/9;object-fit:cover;border:6px solid var(--cream);outline:4px solid var(--wood);background:#17143a}
+.paper .pic img,.paper .pic video{border-color:#fff}
+figcaption{margin-top:14px}
+.still{position:absolute;right:-4px;bottom:-12px;min-width:104px;min-height:44px;cursor:pointer}
+video~figcaption{padding-right:120px}
+
+.strip{display:flex;gap:32px;overflow-x:auto;padding:8px max(20px,(100vw - 1240px)/2) 28px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--wood) #0000}
+.strip .pic{flex:none;width:min(720px,82vw);scroll-snap-align:center}
+.sky h3{margin-top:56px}
+.stamps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:28px 0 32px}
+.stamps li{border:4px solid;outline:2px solid;outline-offset:-10px;background:var(--cream);padding:16px 8px 14px;text-align:center;font:400 36px/32px Big,sans-serif;text-transform:uppercase}
+.stamps li span{display:block;font:400 32px/22px Small,sans-serif}
+.stamps li:nth-child(3n){transform:rotate(-1.5deg)}
+.stamps li:nth-child(4n+1){transform:rotate(1.2deg)}
+
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 36px}
+.big{grid-column:1/-1}
+.view{overflow:hidden}
+.wide{width:100%}
+.sea{margin-bottom:88px}
+.life{display:grid;grid-template-columns:repeat(6,1fr);gap:40px 48px;margin:40px 0 120px}
+.life div{grid-column:span 2}
+.life div:nth-child(-n+2){grid-column:span 3}
+.life dt{font:400 36px/40px Big,sans-serif;color:#ffd05a;margin-bottom:8px}
+
+/* A market stall, as in the game's menus. */
+.stall{position:relative;background:var(--cream);color:var(--ink);border:8px solid var(--wood);padding:96px 24px 44px;text-align:center;max-width:820px;margin-inline:auto}
+.stall::before{content:"";position:absolute;inset:-8px -20px auto;height:64px;background:linear-gradient(#0000 75%,#0002 75%),repeating-linear-gradient(90deg,#ef4a78 0 40px,#fff 40px 80px);border:4px solid var(--wood)}
+.stall p{margin-inline:auto}
+
+footer{background:#0e0c26;color:#cfc8ee;padding:56px 0 150px}
+footer p+p{margin-top:12px}
+.small{color:#a79fd0}
+
+/* The family walks along the bottom of the page as it is read. */
+#line{position:fixed;left:0;bottom:6px;z-index:4;display:flex;pointer-events:none;--s:2;will-change:transform}
+#line i{display:block;width:calc(32px*var(--s));height:calc(62px*var(--s));margin-right:calc(-7px*var(--s));background:url(/img/family.png) calc(var(--c)*-32px*var(--s)) calc(var(--f,0)*-62px*var(--s))/calc(384px*var(--s)) auto;image-rendering:pixelated}
+#line.back i{transform:scaleX(-1)}
+#line i.away{visibility:hidden}
+#line i.runs{animation:runs .9s linear}
+@keyframes runs{from{translate:-60vw 0}}
+#count{position:fixed;right:12px;bottom:12px;z-index:5}
+.lost{position:absolute;right:26px;bottom:44px;padding:0;border:0;background:none;cursor:pointer;z-index:2}
+.lost img{width:72px;image-rendering:pixelated}
+
+/* The press page and the page that is not there. */
+.press{background:var(--cream);padding:120px 0 96px}
+.press h1{font:400 72px/72px Big,sans-serif;margin-bottom:24px}
+.press h2{margin:72px 0 24px}
+.press p+p{margin-top:20px}
+.press .facts{display:grid;grid-template-columns:auto 1fr;gap:12px 40px;max-width:900px}
+.facts dt{color:#a8402c}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px}
+.sheet a{display:block}
+.press li{margin:0 0 12px 1.1em}
+.lost404{min-height:100vh;display:grid;place-content:center;justify-items:center;text-align:center;gap:24px;background:#8fd6f5;padding:40px 20px}
+.lost404 img{width:144px;image-rendering:pixelated}
+
+@media(max-width:1500px),(max-height:960px){:root{--k:2.5}}
+@media(max-height:820px){:root{--k:2}}
+@media(max-width:900px){
+  :root{--k:2}
+  .two,.turned{grid-template-columns:1fr;gap:40px}
+  .turned figure{order:2}
+  .life{grid-template-columns:1fr;gap:32px}.life div:nth-child(n){grid-column:auto}
+}
+@media(max-width:620px){
+  :root{--k:1.6}
+  body{line-height:30px}
+  .hud{inset:8px 8px auto}.sign{padding:2px 10px 6px}
+  h2,.say,.press h1{font-size:36px;line-height:38px}
+  .hero h1{padding-top:64px}
+  .games{grid-template-columns:1fr;gap:32px}
+  .stamps{grid-template-columns:repeat(2,1fr);gap:12px}.stamps li{font-size:18px;line-height:20px;padding:14px 4px 12px}
+  .view{height:56vh}.view .wide{height:109%;object-fit:cover;object-position:52% 0}
+  .press .facts{grid-template-columns:1fr;gap:0}.facts dd{margin-bottom:16px}
+  .lost{right:16px;bottom:14px}.lost img{width:48px}
+  #line{--s:1}#line i{margin-right:-9px}
+  #part{display:none}#time{min-width:0}
+  #count{font-size:16px;line-height:16px;padding:4px 8px 6px;right:8px;bottom:8px}
+  .grass p{margin-top:8px}.grass .say{margin-top:-10px}.doors{margin-top:14px!important}.soon{font-size:32px;line-height:32px;font-family:Small}
+  .hero h1{padding-top:56px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#line i.runs{animation:none}}
