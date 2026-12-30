@@ -34,14 +34,14 @@
     stamps.append(li);
   });
 
-  // ---- clips play while they are seen, and can be stopped
+  // ---- clips play while they are seen, and can be stopped; the teaser has sound, so it waits to be asked
   const seen = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (isIntersecting && !target.stopped) target.play().catch(() => {});
       else target.pause();
     }
   }, { threshold: 0.35 });
-  for (const clip of document.querySelectorAll("video")) {
+  for (const clip of document.querySelectorAll("video:not([controls])")) {
     clip.stopped = calm;
     const button = el("button", "sign still", calm ? "Play" : "Pause");
     button.type = "button";

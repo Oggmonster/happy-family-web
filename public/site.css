@@ -62,6 +62,9 @@ section h2+p,section p+p{margin-top:24px}
 .pic{position:relative}
 .pic img,.pic video{width:100%;aspect-ratio:16/9;object-fit:cover;border:6px solid var(--cream);outline:4px solid var(--wood);background:#17143a}
 .paper .pic img,.paper .pic video{border-color:#fff}
+.teaser{margin-bottom:96px}
+.pic.tall{width:min(360px,100%);margin-inline:auto}
+.pic.tall video{aspect-ratio:9/16}
 figcaption{margin-top:14px}
 .still{position:absolute;right:-4px;bottom:-12px;min-width:104px;min-height:44px;cursor:pointer}
 video~figcaption{padding-right:120px}
