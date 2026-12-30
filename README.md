@@ -20,11 +20,13 @@ python -m http.server 8788 --directory public
 
 ## Lägga ut den på Cloudflare
 
-Sidan ligger som en Worker med bara statiska filer (gratis). Inställningarna står i `wrangler.jsonc`.
+Sidan ligger på https://happy-family.wonderlab-studios.workers.dev som en Worker (gratis). Inställningarna står i `wrangler.jsonc`. `worker/clips.js` skickar klippen i delar, för annars spelar iPhone dem inte.
 
-**Första gången:** Compute > Workers & Pages > Create application > from Git repository > `happy-family-web`. Skriv `happy-family` som **Project name** (samma namn som i `wrangler.jsonc`), lämna **Build command** tomt och låt **Deploy command** stå kvar som `npx wrangler deploy`. Deploy. Adressen blir `happy-family.<konto>.workers.dev`. Därefter läggs varje push till `main` ut av sig själv.
+**Första gången:** Compute > Workers & Pages > Create application > from Git repository > `happy-family-web`. Skriv `happy-family` som **Project name** (samma namn som i `wrangler.jsonc`), lämna **Build command** tomt och låt **Deploy command** stå kvar som `npx wrangler deploy`. Deploy. Därefter läggs varje push till `main` ut av sig själv.
 
 **Egen adress:** en Worker kan bara få `www.wonderlab.se` om domänens namnservrar flyttas till Cloudflare. Gör man det måste mejlposterna hos Websupport (MX, `mail`, `mail2` och eventuella TXT-poster) finnas hos Cloudflare **innan** namnservrarna byts, annars slutar mejlen komma fram.
+
+**Byts adressen** ska den bytas i `public/index.html`, `public/press/index.html`, `public/robots.txt` och `public/sitemap.xml` (delningsbild och sökmotorer).
 
 **Provköra här:** `npx wrangler dev`.
 

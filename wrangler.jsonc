@@ -1,9 +1,13 @@
 {
-  // Cloudflare Workers, static files only: everything in public/ is the site.
+  // Everything in public/ is the site. The script only helps the clips along.
   "name": "happy-family",
+  "main": "./worker/clips.js",
+  "workers_dev": true,
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/video/*"]
   }
 }
