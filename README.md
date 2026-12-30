@@ -26,7 +26,7 @@ Sidan ligger på https://happy-family.wonderlab-studios.workers.dev som en Worke
 
 **Egen adress:** en Worker kan bara få `www.wonderlab.se` om domänens namnservrar flyttas till Cloudflare. Gör man det måste mejlposterna hos Websupport (MX, `mail`, `mail2` och eventuella TXT-poster) finnas hos Cloudflare **innan** namnservrarna byts, annars slutar mejlen komma fram.
 
-**Byts projektets namn** i Cloudflare ska det bytas i `wrangler.jsonc` också, och GitHub kopplas om under Settings > Build. Annars läggs inget nytt ut.
+**Byts projektets namn** i Cloudflare ska det bytas i `wrangler.jsonc` också, och GitHub kopplas om under Settings > Build. Annars läggs inget nytt ut. Står det "disconnected from your Git account": ge appen Cloudflare Workers and Pages tillgång till projektet på https://github.com/settings/installations.
 
 **Byts adressen** ska den bytas i `public/index.html`, `public/press/index.html`, `public/robots.txt` och `public/sitemap.xml` (delningsbild och sökmotorer).
 
