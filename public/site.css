@@ -89,6 +89,8 @@ video~figcaption{padding-right:120px}
 .stall{position:relative;background:var(--cream);color:var(--ink);border:8px solid var(--wood);padding:96px 24px 44px;text-align:center;max-width:820px;margin-inline:auto}
 .stall::before{content:"";position:absolute;inset:-8px -20px auto;height:64px;background:linear-gradient(#0000 75%,#0002 75%),repeating-linear-gradient(90deg,#ef4a78 0 40px,#fff 40px 80px);border:4px solid var(--wood)}
 .stall p{margin-inline:auto}
+[hidden]{display:none!important}
+.stall .plain{margin-top:28px;color:#6b4a5c}
 
 footer{background:#0e0c26;color:#cfc8ee;padding:56px 0 150px}
 footer p+p{margin-top:12px}
@@ -142,5 +144,6 @@ footer p+p{margin-top:12px}
   #count{font-size:16px;line-height:16px;padding:4px 8px 6px;right:8px;bottom:8px}
   .grass p{margin-top:8px}.grass .say{margin-top:-10px}.doors{margin-top:14px!important}.soon{font-size:32px;line-height:32px;font-family:Small}
   .hero h1{padding-top:56px}
+  .grass .door:not(.first){display:none}   /* the family walks there; the Follow sign leads to them */
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#line i.runs{animation:none}}

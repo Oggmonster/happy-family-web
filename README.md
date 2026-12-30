@@ -33,4 +33,4 @@ Därefter läggs varje push till `main` ut av sig själv.
 
 ## När Steam-sidan finns
 
-Skriv adressen i `public/links.js`. Då byts "The Steam page is being packed." mot en knapp på alla sidor.
+Skriv adressen i `public/links.js`. Då byts "Coming to Steam. We are still packing." mot en knapp på alla sidor.

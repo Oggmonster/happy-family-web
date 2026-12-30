@@ -5,8 +5,10 @@
 
   // ---- the ways to follow the game; only those that exist
   const DOORS = [["steam", "Wishlist on Steam"], ["youtube", "YouTube"], ["tiktok", "TikTok"], ["instagram", "Instagram"]].filter(([id]) => LINKS[id]);
+  const follow = document.getElementById("to-follow");
+  if (follow) follow.hidden = !DOORS.length;                                     // no sign to a place with nothing in it
   for (const row of document.querySelectorAll("[data-doors]")) {
-    if (!LINKS.steam) row.append(el("span", "soon", "The Steam page is being packed."));
+    if (!LINKS.steam) row.append(el("span", "soon", "Coming to Steam. We are still packing."));
     for (const [id, text] of DOORS) {
       const a = el("a", id === "steam" ? "door first" : "door", text);
       a.href = LINKS[id];
@@ -56,7 +58,7 @@
   // ---- the family walks along with the reader, and the day passes
   const line = document.getElementById("line");
   if (line) {
-    const HOURS = [[7, "Morning"], [11, "Noon"], [14, "Afternoon"], [18, "Evening"], [21, "Night"]];
+    const HOURS = [[7, "Morning"], [11, "Midday"], [14, "Afternoon"], [18, "Evening"], [21, "Night"]];
     const STEPS = [0, 1, 0, 2];
     const SMALLEST = 11;
     const count = document.getElementById("count"), time = document.getElementById("time"), part = document.getElementById("part");
@@ -94,7 +96,7 @@
     count.textContent = "11 of 12";
     const lost = el("button", "lost");
     lost.type = "button";
-    lost.setAttribute("aria-label", "The smallest one has stopped here. Come along!");
+    lost.setAttribute("aria-label", "The smallest one has stopped here. Bring them along");
     lost.append(Object.assign(new Image(), { src: "/img/lost.png", alt: "" }));
     document.querySelector(".noon").append(lost);
     lost.onclick = () => {
